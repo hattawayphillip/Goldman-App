@@ -1,10 +1,11 @@
 {
   "_v": 7,
   "modelImages": {
-    "1025r": "img/m-1025r.jpg?v=1795143672116"
+    "1025r": "img/m-1025r.jpg?v=1795143672116",
+    "1025r-tlb": "img/m-1025r-tlb.jpg?v=1796658420706"
   },
-  "lastUpdated": "November 19, 2026",
-  "adminPin": "5299",
+  "lastUpdated": "December 7, 2026",
+  "adminPin": "1234",
   "salesPin": "1111",
   "implTiers": [
     {
@@ -274,6 +275,20 @@
             ]
           }
         }
+      ],
+      "finOpts": [
+        {
+          "l": "Lead offer",
+          "rate": 0,
+          "months": 72,
+          "t": "AUTO-APPROVED"
+        },
+        {
+          "l": "Backup to close",
+          "rate": 0,
+          "months": 84,
+          "t": "AUTO-APPROVED"
+        }
       ]
     },
     {
@@ -321,6 +336,20 @@
             ]
           }
         }
+      ],
+      "finOpts": [
+        {
+          "l": "Lead offer",
+          "rate": 0,
+          "months": 72,
+          "t": "AUTO-APPROVED"
+        },
+        {
+          "l": "Backup to close",
+          "rate": 0,
+          "months": 84,
+          "t": "AUTO-APPROVED"
+        }
       ]
     },
     {
@@ -360,6 +389,20 @@
               }
             ]
           }
+        }
+      ],
+      "finOpts": [
+        {
+          "l": "Lead offer",
+          "rate": 0,
+          "months": 60,
+          "t": "AUTO-APPROVED"
+        },
+        {
+          "l": "Backup to close",
+          "rate": 0,
+          "months": 72,
+          "t": "SPP — SEE KF"
         }
       ]
     },
@@ -470,6 +513,20 @@
             ],
             "rows": []
           }
+        }
+      ],
+      "finOpts": [
+        {
+          "l": "Lead (revolving)",
+          "rate": 1.9,
+          "months": 36,
+          "t": ""
+        },
+        {
+          "l": "Alternate",
+          "rate": 4.9,
+          "months": 72,
+          "t": ""
         }
       ]
     },
@@ -626,6 +683,20 @@
             ],
             "rows": []
           }
+        }
+      ],
+      "finOpts": [
+        {
+          "l": "Option 1",
+          "rate": 0,
+          "months": 36,
+          "t": ""
+        },
+        {
+          "l": "Option 2",
+          "rate": 4.9,
+          "months": 60,
+          "t": ""
         }
       ]
     }
@@ -1974,8 +2045,7 @@
     "colorAccent": "#FFDE00",
     "fontSize": "15px",
     "storePhone": "",
-    "storeWeb": "",
-    "pushPins": true
+    "storeWeb": ""
   },
   "bulletins": [
     {
@@ -2594,7 +2664,9 @@
       "image": null
     }
   ],
-  "published": 1795185945145,
-  "compat": {},
-  "pushPins": true
+  "published": 1796658422329,
+  "pushPins": false,
+  "compat": {
+    "3039r": []
+  }
 }
