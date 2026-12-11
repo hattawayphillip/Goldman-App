@@ -96,8 +96,8 @@ main{padding-bottom:calc(86px + var(--safe-b))}
 .dhead{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-t)) 14px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .dhead h3{margin:0;font-size:17px;font-weight:700;flex:1;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(130px + var(--safe-b))}
-.hero{background:#fff;aspect-ratio:16/10;position:relative;display:grid;place-items:center;max-height:340px;width:100%}
-.hero img{width:100%;height:100%;object-fit:contain;padding:12px}
+.hero{background:#fff;aspect-ratio:16/10;position:relative;display:grid;place-items:center;max-height:340px;width:100%;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box}
 .hero svg.ico{width:42%;max-width:200px}
 .hero .mono{position:absolute;left:18px;bottom:10px;font-size:54px;font-weight:800;letter-spacing:-.03em;color:rgba(36,79,28,.1)}
 .hero.ph{background:linear-gradient(160deg,#f3f6f1,#e1e9dd)}
@@ -134,7 +134,7 @@ main{padding-bottom:calc(86px + var(--safe-b))}
 .exp.soon{background:var(--warn-t);color:var(--warn)}
 .exp.bad{background:var(--bad-t);color:var(--bad)}
 .pay{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.pbox{border:1.5px solid var(--line);border-radius:15px;padding:13px}
+.pbox{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:1.5px solid var(--line);border-radius:15px;padding:13px;background:#fff;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;position:relative}.pbox .pick{position:absolute;top:10px;right:12px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent}.pbox.lead .pick{background:#fff;border-color:#fff;color:var(--green-d)}
 .pbox.lead{background:var(--green-d);border-color:var(--green-d);color:#fff}
 .pbox .l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.75}
 .pbox .r{font-size:13px;font-weight:600;margin-top:5px;opacity:.9}
@@ -467,7 +467,7 @@ function openModel(id,keep){
   const f=findModel(id); if(!f) return;
   const same=S.cur&&S.cur.m.id===id;
   S.cur=f;
-  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; S.req={cfg:{},name:'',phone:'',email:'',notes:''}; }
+  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; S.req={cfg:{},name:'',phone:'',email:'',notes:''}; S.opt=0; }
   const sc=$('#dScroll'); const top=keep?sc.scrollTop:0;
   $('#dTitle').textContent=f.m.label;
   const eb=$('#dEdit'); eb.classList.toggle('hidden',!S.admin);
@@ -529,15 +529,15 @@ function drawerHtml(){
     h+=`<div class="blk"><h4>Incentives</h4><div class="note-box">Price reference only — no JD Financial incentive on Gators and XUVs. Standard JDF rates apply. Confirm terms with KF.</div></div>`;
   }
 
-  /* discount authority */
-  { const dc=m.incCat?getCat(m.incCat):null; if(!mc.noInc&&dc&&dc.dgbStd!=null&&dc.dgbStd!==''){
-    h+=`<div class="blk"><h4>Discount authority</h4><div class="row"><div class="grow"><div class="lbl">Standard (fresh stock)</div></div><div class="amt">${esc(dc.dgbStd)}% auto-approved</div></div>${dc.dgbAged!=null&&dc.dgbAged!==''?`<div class="row"><div class="grow"><div class="lbl">Aged 365+ days</div></div><div class="amt">${esc(dc.dgbAged)}% auto-approved</div></div>`:''}<div class="hint" style="margin-top:10px">Above the limit: see KF — no exceptions.</div></div>`; } }
-
   /* attachments */
   if(tractor(k)) h+=attachHtml(m);
 
   /* finance */
   h+=`<div class="blk"><h4>Finance</h4><div class="field"><label>Down payment<input id="inDown" inputmode="decimal" value="${S.down||''}" placeholder="0"></label><label>Sales tax %<input id="inTax" inputmode="decimal" value="${S.tax||''}" placeholder="0"></label></div><div id="payBox" style="margin-top:14px"></div><div class="sum" id="sumBox"></div></div>`;
+  /* discount authority */
+  { const dc=m.incCat?getCat(m.incCat):null; if(!mc.noInc&&dc&&dc.dgbStd!=null&&dc.dgbStd!==''){
+    h+=`<div class="blk"><h4>Discount authority</h4><div class="row"><div class="grow"><div class="lbl">Standard (fresh stock)</div></div><div class="amt">${esc(dc.dgbStd)}% auto-approved</div></div>${dc.dgbAged!=null&&dc.dgbAged!==''?`<div class="row"><div class="grow"><div class="lbl">Aged 365+ days</div></div><div class="amt">${esc(dc.dgbAged)}% auto-approved</div></div>`:''}<div class="hint" style="margin-top:10px">Above the limit: see KF — no exceptions.</div></div>`; } }
+
   return h;
 }
 function compatFor(id){ return (D.compat&&D.compat[id])||[]; }
@@ -643,15 +643,16 @@ function calc(){
   } else if(mc.noInc) note='Price reference only. Standard JDF rates apply — confirm with KF.';
   return {m,k,price,atts,implTotal,implBonus,rs,inc,subtotal,tax,down,financed,opts,note,grp};
 }
+const selOpt=c=>c.opts.length?c.opts[Math.min(S.opt||0,c.opts.length-1)]:null;
 function totals(){
   if(!S.cur) return;
   if(isReq(S.cur.k,S.cur.m)){ $('#dBar').innerHTML=`<div class="tt"><div class="a">Quote request</div><div class="b" style="font-size:15px">For Sales Center</div></div><button class="btn sec" data-act="rshare">Send</button><button class="btn pri" data-act="rsave">Save</button>`; return; }
   const c=calc();
   const ib=$('#implAmt'); if(ib) ib.textContent=c.implBonus>0?'+'+fmt(c.implBonus):'—';
   const pb=$('#payBox');
-  if(pb) pb.innerHTML=c.opts.length?`<div class="pay">${c.opts.map(o=>`<div class="pbox${o.lead?' lead':''}"><div class="l">${esc(o.l)}</div><div class="r">${esc(o.r)}</div><div class="p">${fmtD(o.p)}<small>/mo</small></div>${o.t?`<span class="t">${esc(o.t)}</span>`:''}</div>`).join('')}</div>`:(c.note?`<div class="note-box">${esc(c.note)}</div>`:'');
+  if(pb) pb.innerHTML=c.opts.length?`<div class="hint" style="margin:0 0 8px">Tap the payment you want to quote.</div><div class="pay">${c.opts.map((o,i)=>`<button type="button" class="pbox${o===selOpt(c)?' lead':''}" data-act="popt" data-i="${i}"><span class="pick">✓</span><div class="l">${esc(o.l)}</div><div class="r">${esc(o.r)}</div><div class="p">${fmtD(o.p)}<small>/mo</small></div>${o.t?`<span class="t">${esc(o.t)}</span>`:''}</button>`).join('')}</div>`:(c.note?`<div class="note-box">${esc(c.note)}</div>`:'');
   const sb=$('#sumBox'); if(sb) sb.innerHTML=`Financed <b>${fmt(c.financed)}</b> &nbsp;=&nbsp; ${fmt(c.subtotal)}${c.tax>0?' + '+fmt(c.tax)+' tax':''}${c.down>0?' − '+fmt(c.down)+' down':''}${c.inc>0?' − <span class="g">'+fmt(c.inc)+' incentives</span>':''}`;
-  const lead=c.opts[0];
+  const lead=selOpt(c);
   $('#dBar').innerHTML=`<div class="tt"><div class="a">${c.atts.length?c.m.label+' + '+c.atts.length+' attachment'+(c.atts.length>1?'s':''):'Quote total'}</div><div class="b">${fmt(c.subtotal+c.tax)}${lead?` <small>· ${fmtD(lead.p)}/mo</small>`:''}</div></div><button class="btn pri" data-act="quote">Build quote</button>`;
 }
 
@@ -665,7 +666,7 @@ function quoteText(c,cust){
   if(c.inc>0) L.push('Incentives applied  -'+fmt(c.inc));
   if(c.down>0) L.push('Down payment  -'+fmt(c.down));
   L.push('Amount financed  '+fmt(c.financed));
-  c.opts.forEach(o=>L.push(o.r+':  '+fmtD(o.p)+'/mo'));
+  const so=selOpt(c); if(so) L.push(so.r+':  '+fmtD(so.p)+'/mo');
   L.push('','Pricing and incentives subject to program terms and credit approval. '+(D.lastUpdated?'Prices as of '+D.lastUpdated+'.':''));
   return L.join('\n');
 }
@@ -674,7 +675,7 @@ function openQuote(){
   const rows=[[c.m.label,fmt(c.price)]].concat(c.atts.map(a=>[(a.brand==='John Deere'?'JD ':a.brand+' ')+a.model+' — '+a.desc,fmt(a.price)]));
   if(c.tax>0) rows.push(['Sales tax',fmt(c.tax)]); if(c.inc>0) rows.push(['Incentives applied','−'+fmt(c.inc)]); if(c.down>0) rows.push(['Down payment','−'+fmt(c.down)]);
   $('#sheetHost').innerHTML=`<div class="sheet" data-act="sheetx"><div class="sheet-in"><h3>Quote</h3>
-    <div class="blk" style="margin:0 0 12px">${rows.map(r=>`<div class="qrow"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}<div class="qrow big"><span>Amount financed</span><span>${fmt(c.financed)}</span></div>${c.opts.map(o=>`<div class="qrow"><span>${esc(o.r)}</span><span>${fmtD(o.p)}/mo</span></div>`).join('')}</div>
+    <div class="blk" style="margin:0 0 12px">${rows.map(r=>`<div class="qrow"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}<div class="qrow big"><span>Amount financed</span><span>${fmt(c.financed)}</span></div>${(selOpt(c)?[selOpt(c)]:[]).map(o=>`<div class="qrow"><span>${esc(o.r)}</span><span>${fmtD(o.p)}/mo</span></div>`).join('')}</div>
     <input type="text" id="qName" placeholder="Customer name"><input type="tel" id="qPhone" placeholder="Phone"><input type="email" id="qEmail" placeholder="Email">
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" style="flex:1" data-act="qshare">Share</button><button class="btn sec" style="flex:1" data-act="qcopy">Copy text</button><button class="btn ghost" style="flex:1" data-act="qsave">Save</button></div>
     <div style="text-align:center;margin-top:12px"><button class="btn sm ghost" data-act="sheetx">Close</button></div></div></div>`;
@@ -684,7 +685,7 @@ async function shareQuote(){ const c=calc(), t=quoteText(c,custInfo()); if(navig
 function copyQuote(){ const t=quoteText(calc(),custInfo()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Quote copied'),()=>{ prompt('Copy your quote:',t); }); }
 function saveQuote(){
   const ci=custInfo(); if(!ci.name.trim()){ toast('Enter a customer name first'); return; }
-  const c=calc(), lead=c.opts[0];
+  const c=calc(), lead=selOpt(c);
   D.savedDeals.unshift({id:Date.now().toString(36),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),customer:ci.name.trim(),phone:ci.phone,email:ci.email,model:c.m.label,price:c.price,down:c.down,tax:parseFloat(S.tax)||0,payment:lead?fmtD(lead.p)+'/mo @ '+lead.r:'',catKey:c.k});
   if(D.savedDeals.length>100) D.savedDeals.pop(); save(); $('#sheetHost').innerHTML=''; toast('Quote saved'); render();
 }
@@ -1054,6 +1055,7 @@ document.addEventListener('click',e=>{
   else if(a==='trade'){ S.trade=!S.trade; openModel(S.cur.m.id,true); }
   else if(a==='att'){ if(e.target.closest('[data-act="attphoto"]')) return; const id=t.dataset.id; S.att.has(id)?S.att.delete(id):S.att.add(id); openModel(S.cur.m.id,true); }
   else if(a==='attf'){ S.attF=t.dataset.t; openModel(S.cur.m.id,true); }
+  else if(a==='popt'){ S.opt=+t.dataset.i; totals(); }
   else if(a==='quote') openQuote();
   else if(a==='rcfg'){ const q=t.dataset.q, o=t.dataset.o; if(S.req.cfg[q]===o) delete S.req.cfg[q]; else S.req.cfg[q]=o; openModel(S.cur.m.id,true); }
   else if(a==='rsave') saveReq();
