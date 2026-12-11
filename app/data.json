@@ -2242,7 +2242,9 @@
      "hp": 75,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5075m-tractor-mjuxr1bz",
+     "specs": "75 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser 16F/16R standard; Hi-Lo 32F/16R, PowrQuad PLUS 16F/16R or Powr8 32F/16R optional\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5085m",
@@ -2250,7 +2252,9 @@
      "hp": 85,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5085m-tractor-mtkyr1bz",
+     "specs": "85 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5095m",
@@ -2258,7 +2262,9 @@
      "hp": 95,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5095m-tractor-mtlbr1bz",
+     "specs": "95 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5105m",
@@ -2266,7 +2272,9 @@
      "hp": 105,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5105m-tractor-mtlcr1bz",
+     "specs": "105 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5120m",
@@ -2274,7 +2282,9 @@
      "hp": 120,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5120m-tractor-mtler1bz",
+     "specs": "120 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5130m",
@@ -2282,10 +2292,48 @@
      "hp": 130,
      "price": 0,
      "incCat": "5m",
-     "incGrp": "5m_a"
+     "incGrp": "5m_a",
+     "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5130m-tractor-mtlfr1bz",
+     "specs": "130 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     }
    ],
-   "request": true
+   "request": true,
+   "cfg": [
+    {
+     "l": "Transmission",
+     "o": [
+      "Hydrostatic",
+      "PowrReverser",
+      "PowrQuad PLUS",
+      "Powr8",
+      "Not sure yet"
+     ]
+    },
+    {
+     "l": "Operator station",
+     "o": [
+      "Open station",
+      "Cab",
+      "Not sure yet"
+     ]
+    },
+    {
+     "l": "Loader",
+     "o": [
+      "Yes",
+      "No",
+      "Maybe"
+     ]
+    },
+    {
+     "l": "Buying timeframe",
+     "o": [
+      "Ready now",
+      "1–3 months",
+      "Just looking"
+     ]
+    }
+   ]
   }
  },
  "content": {
@@ -2974,7 +3022,7 @@
    "image": null
   }
  ],
- "published": 1797008606609,
+ "published": 1797008779808,
  "pushPins": false,
  "compat": {
   "3039r": []
