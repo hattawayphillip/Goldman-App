@@ -409,11 +409,11 @@ function card(o){
   const {m,k}=o, p=photo(m.id), mc=D.models[k], ft=finTag(m);
   const ph=p?`<img src="${esc(p)}" alt="${esc(m.label)}" loading="lazy">`:`${catIcon(k)}<div class="mono">${esc(m.label.split(' ')[0])}</div>`;
   return `<button class="card" data-act="model" data-id="${esc(m.id)}"><div class="ph">${ph}${ft?`<span class="badge">${esc(ft)}</span>`:''}${S.admin?`<span class="cam" data-act="photo" data-id="${esc(m.id)}" aria-label="Photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`:''}</div>
-  <div class="cbody"><div class="cname">${esc(m.label)}</div><div class="cspec">${esc(spec(m))}</div><div class="cprice">${fmt(m.price)}<small>${mc.atCost?'at cost':''}</small></div></div></button>`;
+  <div class="cbody"><div class="cname">${esc(m.label)}</div><div class="cspec">${esc(spec(m))}</div><div class="cprice">${m.price?fmt(m.price):'Price TBD'}<small>${m.price&&mc.atCost?'at cost':''}</small></div></div></button>`;
 }
 function renderCatalog(){
   const q=S.q.trim().toLowerCase();
-  const chips=[{k:'all',n:'All',c:allModels().length}].concat(D.catDisplay.map(c=>({k:c.key,n:c.name,c:(D.models[c.key]||{list:[]}).list.length})));
+  const chips=[{k:'all',n:'All',c:allModels().length}].concat(D.catDisplay.map(c=>({k:c.key,n:c.name,c:(D.models[c.key]||{list:[]}).list.length}))).filter(c=>c.c>0||S.admin||c.k===S.cat);
   let h=`<div class="wrap page" style="padding-top:0"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a model — 1025R, Z930M, Gator…" value="${esc(S.q)}" autocomplete="off"></div>
   <div class="chips">${chips.map(c=>`<button class="chip${S.cat===c.k?' on':''}" data-act="cat" data-k="${c.k}">${esc(c.n)} <b>${c.c}</b></button>`).join('')}</div><div class="upd">Prices and incentives updated ${esc(D.lastUpdated||'')}</div>`;
   let list=allModels();
@@ -500,7 +500,7 @@ function drawerHtml(){
   if(grp){ const e=expInfo(grp.exp); h+=`<div class="exp ${e.c}">${esc(e.t)}${e.c==='ok'?'':' — '+esc(grp.exp)} · Bulletin ${esc(grp.bul)}</div>`; }
 
   /* price */
-  h+=`<div class="blk"><h4>Price</h4><div class="field"><label>Sell price<input id="inPrice" inputmode="decimal" value="${S.price!=null?S.price:m.price}"></label></div>${mc.note?`<div class="hint">${esc(mc.note)}</div>`:''}${S.admin?`<div style="margin-top:12px"><button class="btn sm sec" data-act="medit" data-id="${esc(m.id)}">Edit this model — name, price, program, remove</button></div>`:''}</div>`;
+  h+=`<div class="blk"><h4>Price</h4><div class="field"><label>Sell price<input id="inPrice" inputmode="decimal" value="${S.price!=null?S.price:(m.price||'')}" placeholder="Enter price"></label></div>${!m.price&&S.price==null?`<div class="hint" style="color:#b45309">No price set for this model yet. Type a sell price above to quote it.</div>`:''}${mc.note?`<div class="hint">${esc(mc.note)}</div>`:''}${S.admin?`<div style="margin-top:12px"><button class="btn sm sec" data-act="medit" data-id="${esc(m.id)}">Edit this model — name, price, program, remove</button></div>`:''}</div>`;
 
   /* incentives */
   if(grp){
