@@ -2291,14 +2291,14 @@
     {
      "id": "z530m-54",
      "label": "Z530M 54\"",
-     "price": 6099,
+     "price": 6199,
      "incCat": "riding",
      "incGrp": "rl_c"
     },
     {
      "id": "z530m-60",
      "label": "Z530M 60\"",
-     "price": 6399,
+     "price": 6499,
      "incCat": "riding",
      "incGrp": "rl_c"
     },
@@ -2347,7 +2347,7 @@
     {
      "id": "z550r-54",
      "label": "Z550R 54\"",
-     "price": 0,
+     "price": 6699,
      "incCat": "riding",
      "incGrp": "rl_b"
     },
@@ -2368,21 +2368,21 @@
     {
      "id": "z560r-60",
      "label": "Z560R 60\"",
-     "price": 0,
+     "price": 7399,
      "incCat": "riding",
      "incGrp": "rl_b"
     },
     {
      "id": "z565r-54",
      "label": "Z565R 54\"",
-     "price": 0,
+     "price": 7599,
      "incCat": "riding",
      "incGrp": "rl_b"
     },
     {
      "id": "z565r-60",
      "label": "Z565R 60\"",
-     "price": 0,
+     "price": 7899,
      "incCat": "riding",
      "incGrp": "rl_b"
     },
@@ -7681,7 +7681,7 @@
    "image": null
   }
  ],
- "published": 1797019130999,
+ "published": 1797020809026,
  "pushPins": false,
  "compat": {
   "1025r": [
