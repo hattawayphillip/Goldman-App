@@ -169,7 +169,13 @@
      },
      "finOpts": [
       {
-       "l": "Lead offer",
+       "l": "House offer",
+       "rate": 0,
+       "months": 72,
+       "t": "DEALER-FUNDED · AUTO-APPROVED"
+      },
+      {
+       "l": "Program offer",
        "rate": 0,
        "months": 36,
        "t": ""
@@ -203,7 +209,13 @@
    ],
    "finOpts": [
     {
-     "l": "Lead offer",
+     "l": "House offer",
+     "rate": 0,
+     "months": 72,
+     "t": "DEALER-FUNDED · AUTO-APPROVED"
+    },
+    {
+     "l": "Program offer",
      "rate": 0,
      "months": 48,
      "t": ""
@@ -293,7 +305,13 @@
      },
      "finOpts": [
       {
-       "l": "Lead offer",
+       "l": "House offer",
+       "rate": 0,
+       "months": 72,
+       "t": "DEALER-FUNDED · AUTO-APPROVED"
+      },
+      {
+       "l": "Program offer",
        "rate": 0,
        "months": 60,
        "t": ""
@@ -315,7 +333,13 @@
    ],
    "finOpts": [
     {
-     "l": "Lead offer",
+     "l": "House offer",
+     "rate": 0,
+     "months": 72,
+     "t": "DEALER-FUNDED · AUTO-APPROVED"
+    },
+    {
+     "l": "Program offer",
      "rate": 0,
      "months": 60,
      "t": "+ $2,000 bonus"
@@ -2655,8 +2679,8 @@
  "content": {
   "houseRules": [
    {
-    "title": "0% / 72 Months (under 100HP)",
-    "body": "Auto-approved. Offer first on every CUT and 5E 3-Cyl deal. Use 84M to close if needed — also auto-approved. (5E 4-Cyl leads at 0%/60M instead — see its own Reference row.)"
+    "title": "0% / 72 Months — Compact Utility",
+    "body": "Offer 0% for 72 months first on every E series and 1–4 series compact utility tractor, and on the 5E 3-cylinder (5050E through 5075E). The dealership funds the participation needed to buy this rate down. Above the 5075E (5090E and up, 5M) it’s case by case — go by the published program."
    },
    {
     "title": "PowerGard — Mandatory on Every Deal",
@@ -2667,8 +2691,8 @@
     "body": "5000 Series+: OPP Center account. Below 5000 Series: Equipment Mobile / Operations Center."
    },
    {
-    "title": "Commercial Mowing Target: 302 Units",
-    "body": "Cannot miss deals. Directly impacts tractor market share allocation."
+    "title": "Commercial Mowing Target: 370 Units",
+    "body": "The 2027 target. Cannot miss deals. Directly impacts tractor market share allocation."
    },
    {
     "title": "DGB-SASA Discount Authority",
@@ -3338,7 +3362,7 @@
    "image": null
   }
  ],
- "published": 1797010442551,
+ "published": 1797010713199,
  "pushPins": false,
  "compat": {
   "3039r": []
