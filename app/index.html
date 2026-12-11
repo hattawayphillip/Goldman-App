@@ -373,7 +373,7 @@ async function boot(){
     catch(e){ $('#main').innerHTML='<div class="splash"><div><b>Couldn’t load prices.</b><br><br>Connect to the internet and open the app again.<br><br><button class="btn pri" onclick="location.reload()">Try again</button></div></div>'; return; }
   }
   D.modelImages=D.modelImages||{}; D.savedDeals=D.savedDeals||[]; D.compat=D.compat||{};
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) { const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!sessionStorage.getItem('swr')){ sessionStorage.setItem('swr','1'); location.reload(); } }); }
   render(); sync(true);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(true); });
 }
@@ -419,7 +419,7 @@ function renderCatalog(){
   const nClose=allModels().filter(o=>o.m.closeout).length;
   const chips=[{k:'all',n:'All',c:allModels().length}].concat(nClose?[{k:'closeout',n:'Closeouts',c:nClose}]:[]).concat(D.catDisplay.map(c=>({k:c.key,n:c.name,c:(D.models[c.key]||{list:[]}).list.length}))).filter(c=>c.c>0||S.admin||c.k===S.cat);
   let h=`<div class="wrap page" style="padding-top:0"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a model — 1025R, Z930M, Gator…" value="${esc(S.q)}" autocomplete="off"></div>
-  <div class="chips">${chips.map(c=>`<button class="chip${S.cat===c.k?' on':''}" data-act="cat" data-k="${c.k}">${esc(c.n)} <b>${c.c}</b></button>`).join('')}</div><div class="upd">Prices and incentives updated ${esc(D.lastUpdated||'')}</div>`;
+  <div class="chips">${chips.map(c=>`<button class="chip${S.cat===c.k?' on':''}" data-act="cat" data-k="${c.k}">${esc(c.n)} <b>${c.c}</b></button>`).join('')}</div><div class="upd">Prices and incentives updated ${esc(D.lastUpdated||'')} · app v15</div>`;
   let list=allModels();
   if(q) list=list.filter(o=>(o.m.label+' '+spec(o.m)).toLowerCase().includes(q));
   else if(S.cat==='closeout') list=list.filter(o=>o.m.closeout);
