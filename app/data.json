@@ -2233,9 +2233,59 @@
   "5m": {
    "label": "5M Series",
    "icon": "🚜",
-   "note": "Prices AT COST — update before quoting",
+   "note": "",
    "atCost": true,
-   "list": []
+   "list": [
+    {
+     "id": "5075m",
+     "label": "5075M",
+     "hp": 75,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    },
+    {
+     "id": "5085m",
+     "label": "5085M",
+     "hp": 85,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    },
+    {
+     "id": "5095m",
+     "label": "5095M",
+     "hp": 95,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    },
+    {
+     "id": "5105m",
+     "label": "5105M",
+     "hp": 105,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    },
+    {
+     "id": "5120m",
+     "label": "5120M",
+     "hp": 120,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    },
+    {
+     "id": "5130m",
+     "label": "5130M",
+     "hp": 130,
+     "price": 0,
+     "incCat": "5m",
+     "incGrp": "5m_a"
+    }
+   ],
+   "request": true
   }
  },
  "content": {
@@ -2899,7 +2949,7 @@
    "key": "5m",
    "icon": "🚜",
    "name": "5M",
-   "desc": "5M / 5MH / 5ML",
+   "desc": "5075M–5130M",
    "image": null
   },
   {
@@ -2924,7 +2974,7 @@
    "image": null
   }
  ],
- "published": 1797008058497,
+ "published": 1797008606609,
  "pushPins": false,
  "compat": {
   "3039r": []

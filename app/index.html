@@ -121,6 +121,7 @@ main{padding-bottom:calc(86px + var(--safe-b))}
 .field label{flex:1;display:block;font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
 .field input{color:var(--ink);margin-top:6px;width:100%;height:48px;border:1px solid var(--line);border-radius:13px;padding:0 13px;font-size:18px;font-weight:700;background:#fafbfa;outline:none}
 .field input:focus{border-color:var(--green);background:#fff}
+.rspec{margin:0 0 12px;padding-left:20px;line-height:1.55;font-size:15px;color:var(--ink2)}.rfin{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.rfin span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--green-d)}.rchips{display:flex;flex-wrap:wrap;gap:8px}.rchips .chip{height:38px}#dScroll textarea#rqNotes,#dScroll input#rqName,#dScroll input#rqPhone,#dScroll input#rqEmail{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;font:inherit;font-size:16px;background:#fff}
 .hint{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.4}
 .seg{display:flex;gap:8px;margin-top:6px}
 .seg button{flex:1;border:1.5px solid var(--line);border-radius:13px;padding:10px 8px;font-weight:700;font-size:14px;background:#fff;color:var(--ink2);line-height:1.25}
@@ -356,6 +357,7 @@ function finTag(m){
 }
 const tractor=k=>k==='cut'||k==='5e3'||k==='5e4'||k==='5m';
 const byLabel=(a,b)=>a.m.label.localeCompare(b.m.label,undefined,{numeric:true});
+const isReq=(k,m)=>!!((D.models[k]&&D.models[k].request)||(m&&m.request));
 function spec(m){ const p=[]; if(m.hp) p.push(m.hp+' HP'); if(m.eng) p.push(m.eng); return p.join(' · '); }
 function photo(id){ return LOCALIMG['m:'+id]||(D.modelImages&&D.modelImages[id])||''; }
 function attPhoto(a){ return LOCALIMG['a:'+a.id]||a.img||''; }
@@ -409,7 +411,7 @@ function card(o){
   const {m,k}=o, p=photo(m.id), mc=D.models[k], ft=finTag(m);
   const ph=p?`<img src="${esc(p)}" alt="${esc(m.label)}" loading="lazy">`:`${catIcon(k)}<div class="mono">${esc(m.label.split(' ')[0])}</div>`;
   return `<button class="card" data-act="model" data-id="${esc(m.id)}"><div class="ph">${ph}${ft?`<span class="badge">${esc(ft)}</span>`:''}${S.admin?`<span class="cam" data-act="photo" data-id="${esc(m.id)}" aria-label="Photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`:''}</div>
-  <div class="cbody"><div class="cname">${esc(m.label)}</div><div class="cspec">${esc(spec(m))}</div><div class="cprice">${m.price?fmt(m.price):'Price TBD'}<small>${m.price&&mc.atCost?'at cost':''}</small></div></div></button>`;
+  <div class="cbody"><div class="cname">${esc(m.label)}</div><div class="cspec">${esc(spec(m))}</div><div class="cprice">${isReq(k,m)?(m.price?'From '+fmt(m.price):'<span style="font-size:14px">Sales Center quote</span>'):(m.price?fmt(m.price):'Price TBD')}<small>${m.price&&mc.atCost&&!isReq(k,m)?'at cost':''}</small></div></div></button>`;
 }
 function renderCatalog(){
   const q=S.q.trim().toLowerCase();
@@ -454,7 +456,7 @@ function renderSaved(){
   const d=D.savedDeals||[];
   let h=`<div class="wrap page"><h1>Saved quotes</h1><p class="lead">Quotes you saved on this phone.</p>`;
   if(!d.length) h+=`<div class="empty">No saved quotes yet.<br>Build a quote on any model and tap Save.</div>`;
-  d.forEach(x=>{ h+=`<div class="lcard"><div class="m">${esc(x.date)}</div><h5>${esc(x.customer)} — ${esc(x.model)}</h5><p>${fmt(x.price)}${x.payment?' · '+esc(x.payment):''}${x.phone?'<br>'+esc(x.phone):''}${x.email?' · '+esc(x.email):''}</p><div style="margin-top:10px"><button class="btn sm danger" data-act="deldeal" data-id="${esc(x.id)}">Delete</button></div></div>`; });
+  d.forEach(x=>{ h+=`<div class="lcard"><div class="m">${esc(x.date)}${x.kind==='request'?' · <span class="tagx soon">Needs Sales Center quote</span>':''}</div><h5>${esc(x.customer)} — ${esc(x.model)}</h5><p>${x.kind==='request'?esc(x.cfg||'No setup picked')+(x.notes?'<br>'+esc(x.notes):''):fmt(x.price)+(x.payment?' · '+esc(x.payment):'')}${x.phone?'<br>'+esc(x.phone):''}${x.email?' · '+esc(x.email):''}</p><div style="margin-top:10px"><button class="btn sm danger" data-act="deldeal" data-id="${esc(x.id)}">Delete</button></div></div>`; });
   $('#main').innerHTML=h+'</div>';
 }
 
@@ -463,7 +465,7 @@ function openModel(id,keep){
   const f=findModel(id); if(!f) return;
   const same=S.cur&&S.cur.m.id===id;
   S.cur=f;
-  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; }
+  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; S.req={cfg:{},name:'',phone:'',email:'',notes:''}; }
   const sc=$('#dScroll'); const top=keep?sc.scrollTop:0;
   $('#dTitle').textContent=f.m.label;
   const eb=$('#dEdit'); eb.classList.toggle('hidden',!S.admin);
@@ -493,6 +495,7 @@ function ctRows(grp,m){
   return rows.map((_,i)=>i).filter(i=>top>0&&sc[i]===top);
 }
 function drawerHtml(){
+  if(isReq(S.cur.k,S.cur.m)) return reqHtml();
   const {m,k}=S.cur, mc=D.models[k], p=photo(m.id);
   const grp=(!mc.noInc&&m.incGrp)?getGrp(m.incCat,m.incGrp):null;
   let h=`<div class="hero${p?'':' ph'}">${p?`<img src="${esc(p)}" alt="${esc(m.label)}">`:`${catIcon(k)}<div class="mono">${esc(m.label.split(' ')[0])}</div>`}</div>`;
@@ -555,6 +558,54 @@ function attachHtml(m){
   return h+'</div>';
 }
 
+
+/* ---------- quote request (build-to-order models, e.g. 5M) ---------- */
+const REQ_CFG=[{l:'Transmission',o:['Hydrostatic','Gear / shift transmission','Not sure yet']},{l:'Operator station',o:['Open station','Cab','Not sure yet']},{l:'Loader',o:['Yes','No','Maybe']},{l:'Buying timeframe',o:['Ready now','1–3 months','Just looking']}];
+const reqCfg=k=>(D.models[k]&&Array.isArray(D.models[k].cfg)&&D.models[k].cfg.length)?D.models[k].cfg:REQ_CFG;
+function reqHtml(){
+  const {m,k}=S.cur, mc=D.models[k], p=photo(m.id), R=S.req||(S.req={cfg:{},name:'',phone:'',email:'',notes:''});
+  const grp=(!mc.noInc&&m.incGrp)?getGrp(m.incCat,m.incGrp):null, cat=m.incCat?getCat(m.incCat):null;
+  let h=`<div class="hero${p?'':' ph'}">${p?`<img src="${esc(p)}" alt="${esc(m.label)}">`:`${catIcon(k)}<div class="mono">${esc(m.label.split(' ')[0])}</div>`}</div>`;
+  h+=`<div class="hpad"><h1 class="title">${esc(m.label)}</h1><div class="sub">${esc([mc.label,spec(m)].filter(Boolean).join(' · '))}</div></div>`;
+  if(grp){ const e=expInfo(grp.exp); h+=`<div class="exp ${e.c}">${esc(e.t)}${e.c==='ok'?'':' — '+esc(grp.exp)} · Bulletin ${esc(grp.bul)}</div>`; }
+  const specs=String(m.specs||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  h+=`<div class="blk"><h4>About this tractor</h4>${specs.length?`<ul class="rspec">${specs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${m.url?`<a class="btn sec blk100" style="margin:6px 0 4px" href="${esc(m.url)}" target="_blank" rel="noopener">Full specs on Deere.com</a>`:''}
+    <div class="note-box">${esc(mc.reqNote||'Built to order in many configurations, and the price depends on how it’s set up. Get the customer’s details below, then build the official quote in John Deere Sales Center.')}</div>
+    ${S.admin?`<div style="margin-top:12px"><button class="btn sm sec" data-act="medit" data-id="${esc(m.id)}">Edit this model — name, specs, link, program</button></div>`:''}</div>`;
+  if(grp){
+    const fo=finFor(cat,grp)||[]; let ih='';
+    if(fo.length) ih+=`<div class="lbl" style="margin-bottom:8px">Finance offers — pick one</div><div class="rfin">${fo.map(o=>`<span>${esc((+o.rate||0)+'% · '+(+o.months||0)+' mo')}</span>`).join('')}</div>`;
+    grp.settle.forEach(x=>{ ih+=`<div class="row"><div class="grow"><div class="lbl">${esc(x.lbl)}</div>${x.w?`<div class="warnx">${esc(x.w)}</div>`:''}</div><div class="amt">${fmt(x.a)}</div></div>`; });
+    grp.cash.forEach(x=>{ ih+=`<div class="row"><div class="grow"><div class="lbl">${esc(x.lbl||x.m||'Cash bonus')}</div></div><div class="amt">${fmt(x.a)}</div></div>`; });
+    if(grp.rs>0) ih+=`<div class="row"><div class="grow"><div class="lbl">Risk share bonus</div><div class="note">${esc(grp.rsNote)}</div></div><div class="amt">${fmt(grp.rs)}</div></div>`;
+    if(grp.impl) ih+=`<div class="hint">Implement bonus applies on qualifying JD / Frontier implements.</div>`;
+    h+=`<div class="blk"><h4>Current program</h4>${ih||'<div class="hint" style="margin:0">No published offers on this model.</div>'}</div>`;
+  }
+  h+=`<div class="blk"><h4>How they want it</h4>${reqCfg(k).map((q,qi)=>`<div class="lbl" style="margin:${qi?14:0}px 0 8px">${esc(q.l)}</div><div class="rchips">${q.o.map(o=>`<button class="chip${R.cfg[q.l]===o?' on':''}" data-act="rcfg" data-q="${esc(q.l)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>`;
+  h+=`<div class="blk"><h4>Customer</h4><input type="text" id="rqName" placeholder="Customer name" value="${esc(R.name)}"><input type="tel" id="rqPhone" placeholder="Phone" value="${esc(R.phone)}"><input type="email" id="rqEmail" placeholder="Email" value="${esc(R.email)}"><textarea id="rqNotes" rows="3" placeholder="Notes — trade-in, must-haves, attachments, budget">${esc(R.notes)}</textarea></div>`;
+  return h;
+}
+function reqText(){
+  const {m,k}=S.cur, R=S.req, grp=(m.incCat&&m.incGrp)?getGrp(m.incCat,m.incGrp):null;
+  const L=['GOLDMAN EQUIPMENT — QUOTE REQUEST',''];
+  L.push('Model: '+m.label+(m.hp?' ('+m.hp+' HP)':''));
+  reqCfg(k).forEach(q=>{ if(R.cfg[q.l]) L.push(q.l+': '+R.cfg[q.l]); });
+  if(R.notes.trim()) L.push('Notes: '+R.notes.trim());
+  L.push('');
+  if(R.name.trim()) L.push('Customer: '+R.name.trim()); if(R.phone.trim()) L.push('Phone: '+R.phone.trim()); if(R.email.trim()) L.push('Email: '+R.email.trim());
+  if(grp) L.push('','Program: '+grp.bul+(grp.exp?' (through '+grp.exp+')':''));
+  L.push('','Next step: build the official quote in John Deere Sales Center.');
+  return L.join('\n');
+}
+function reqOk(){ const R=S.req; if(!R.name.trim()){ toast('Enter the customer’s name'); return false; } if(!R.phone.trim()&&!R.email.trim()){ toast('Add a phone number or email'); return false; } return true; }
+function saveReq(){
+  if(!reqOk()) return; const {m,k}=S.cur, R=S.req;
+  const cfg=reqCfg(k).filter(q=>R.cfg[q.l]).map(q=>R.cfg[q.l]).join(' · ');
+  D.savedDeals.unshift({id:Date.now().toString(36),kind:'request',date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),customer:R.name.trim(),phone:R.phone.trim(),email:R.email.trim(),model:m.label,cfg,notes:R.notes.trim(),price:0,catKey:k});
+  if(D.savedDeals.length>100) D.savedDeals.pop(); save(); toast('Request saved to Quotes'); render();
+}
+async function shareReq(){ if(!reqOk()) return; const t=reqText(); if(navigator.share){ try{ await navigator.share({title:'Quote request — '+S.cur.m.label,text:t}); return; }catch(e){ if(e&&e.name==='AbortError') return; } } (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Request copied'),()=>{ prompt('Copy the request:',t); }); }
+
 /* ---------- quote math ---------- */
 function incTotal(grp){
   if(!grp) return 0; let t=0;
@@ -590,7 +641,9 @@ function calc(){
   return {m,k,price,atts,implTotal,implBonus,rs,inc,subtotal,tax,down,financed,opts,note,grp};
 }
 function totals(){
-  if(!S.cur) return; const c=calc();
+  if(!S.cur) return;
+  if(isReq(S.cur.k,S.cur.m)){ $('#dBar').innerHTML=`<div class="tt"><div class="a">Quote request</div><div class="b" style="font-size:15px">For Sales Center</div></div><button class="btn sec" data-act="rshare">Send</button><button class="btn pri" data-act="rsave">Save</button>`; return; }
+  const c=calc();
   const ib=$('#implAmt'); if(ib) ib.textContent=c.implBonus>0?'+'+fmt(c.implBonus):'—';
   const pb=$('#payBox');
   if(pb) pb.innerHTML=c.opts.length?`<div class="pay">${c.opts.map(o=>`<div class="pbox${o.lead?' lead':''}"><div class="l">${esc(o.l)}</div><div class="r">${esc(o.r)}</div><div class="p">${fmtD(o.p)}<small>/mo</small></div>${o.t?`<span class="t">${esc(o.t)}</span>`:''}</div>`).join('')}</div>`:(c.note?`<div class="note-box">${esc(c.note)}</div>`:'');
@@ -795,28 +848,29 @@ function applyField(el){
 function openModelEdit(id){ const f=id?findModel(id):null; S.sheet={mode:f?'edit':'add',id:f?id:null,k:f?f.k:catKeys()[0],draft:null}; drawModelEdit(); }
 function drawModelEdit(){
   const sh=S.sheet, k=sh.k, mc=D.models[k], edit=sh.mode==='edit', cur=edit?findModel(sh.id).m:{};
-  const d=sh.draft||{label:cur.label||'',hp:cur.hp||'',price:cur.price||''};
+  const d=sh.draft||{label:cur.label||'',hp:cur.hp||'',price:cur.price||'',specs:cur.specs||'',url:cur.url||''}; const rq=isReq(k,cur);
   const incCat=mc.noInc?null:(getCat(k)?k:((mc.list.find(x=>x.incCat)||{}).incCat||null)), cat=incCat?getCat(incCat):null;
   const grp=cat?`<label class="mf"><span>Incentive program</span><select id="meGrp"><option value="">None</option>${cat.groups.map(g=>`<option value="${esc(g.id)}"${g.id===cur.incGrp?' selected':''}>${esc(g.label)}</option>`).join('')}</select></label>`:'';
   const catSel=edit?'':`<label class="mf"><span>Category</span><select id="meCat">${catKeys().map(x=>`<option value="${esc(x)}"${x===k?' selected':''}>${esc(D.models[x].label)}</option>`).join('')}</select></label>`;
   $('#sheetHost').innerHTML=`<div class="sheet" data-act="sheetx"><div class="sheet-in"><h3>${edit?'Edit '+esc(cur.label):'Add a model'}</h3><div class="blk2" style="background:#fff;border-radius:18px;padding:4px 16px 16px;margin-bottom:12px">${catSel}
   <label class="mf"><span>Name</span><input id="meLabel" value="${esc(d.label)}"></label>
-  <div class="mrow2"><label class="mf"><span>Horsepower</span><input id="meHp" inputmode="decimal" value="${esc(d.hp)}"></label><label class="mf"><span>Price $</span><input id="mePrice" inputmode="decimal" value="${esc(d.price)}"></label></div>${grp}</div>
+  <div class="mrow2"><label class="mf"><span>Horsepower</span><input id="meHp" inputmode="decimal" value="${esc(d.hp)}"></label><label class="mf"><span>Price $${rq?' (optional)':''}</span><input id="mePrice" inputmode="decimal" value="${esc(d.price||'')}" placeholder="${rq?'Sales Center':'Leave blank = TBD'}"></label></div>${grp}${rq?`<label class="mf"><span>Specs — one per line</span><textarea id="meSpecs" rows="5">${esc(d.specs)}</textarea></label><label class="mf"><span>Deere.com spec page link</span><input id="meUrl" type="url" value="${esc(d.url)}" placeholder="https://www.deere.com/..."></label>`:''}</div>
   <button class="btn pri blk100" data-act="mesave">${edit?'Save changes':'Add model'}</button>
   ${edit?`<div style="text-align:center;margin-top:10px"><button class="btn sm danger" data-act="medel">Remove this model</button></div>`:''}
   <div style="text-align:center;margin-top:6px"><button class="btn sm ghost" data-act="sheetx">Cancel</button></div></div></div>`;
 }
-function readME(){ return {label:($('#meLabel')||{}).value||'',hp:($('#meHp')||{}).value||'',price:($('#mePrice')||{}).value||''}; }
+function readME(){ return {label:($('#meLabel')||{}).value||'',hp:($('#meHp')||{}).value||'',price:($('#mePrice')||{}).value||'',specs:($('#meSpecs')||{}).value||'',url:($('#meUrl')||{}).value||''}; }
 function saveModelEdit(){
-  const sh=S.sheet, k=sh.k, mc=D.models[k], r=readME(), label=r.label.trim(), price=parseFloat(String(r.price).replace(/[$,\s]/g,'')), hp=parseFloat(r.hp);
+  const sh=S.sheet, k=sh.k, mc=D.models[k], r=readME(), label=r.label.trim(), pr=String(r.price).replace(/[$,\s]/g,''), price=pr===''?0:parseFloat(pr), hp=parseFloat(r.hp);
+  const setSU=m=>{ if($('#meSpecs')){ const sp=r.specs.trim(); if(sp) m.specs=sp; else delete m.specs; const u=r.url.trim(); if(u&&!/^https?:\/\//i.test(u)){ toast('The link must start with https://'); return false; } if(u) m.url=u; else delete m.url; } return true; };
   if(!label){ toast('Give the model a name'); return; } if(!(price>=0)){ toast('Enter a price'); return; }
   const gsel=$('#meGrp'), grpId=gsel?gsel.value:'';
   if(sh.mode==='edit'){
-    const m=findModel(sh.id).m; m.label=label; m.price=price; if(hp>0) m.hp=hp; else delete m.hp; if(gsel){ if(grpId) m.incGrp=grpId; else delete m.incGrp; }
+    const m=findModel(sh.id).m; m.label=label; m.price=price; if(hp>0) m.hp=hp; else delete m.hp; if(gsel){ if(grpId) m.incGrp=grpId; else delete m.incGrp; } if(!setSU(m)) return;
   } else {
     const incCat=mc.noInc?null:(getCat(k)?k:((mc.list.find(x=>x.incCat)||{}).incCat||null));
     let id=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'model', n=id, i=2; while(findModel(n)) n=id+'-'+(i++);
-    const m={id:n,label,price}; if(hp>0) m.hp=hp; if(incCat){ m.incCat=incCat; if(grpId) m.incGrp=grpId; }
+    const m={id:n,label,price}; if(hp>0) m.hp=hp; if(incCat){ m.incCat=incCat; if(grpId) m.incGrp=grpId; } if(!setSU(m)) return;
     mc.list.push(m);
   }
   markDirty(); S.sheet=null; $('#sheetHost').innerHTML=''; render(); if(S.cur) openModel(S.cur.m.id,true); toast(sh.mode==='edit'?'Model saved':'Model added — tap Publish when ready');
@@ -998,6 +1052,9 @@ document.addEventListener('click',e=>{
   else if(a==='att'){ if(e.target.closest('[data-act="attphoto"]')) return; const id=t.dataset.id; S.att.has(id)?S.att.delete(id):S.att.add(id); openModel(S.cur.m.id,true); }
   else if(a==='attf'){ S.attF=t.dataset.t; openModel(S.cur.m.id,true); }
   else if(a==='quote') openQuote();
+  else if(a==='rcfg'){ const q=t.dataset.q, o=t.dataset.o; if(S.req.cfg[q]===o) delete S.req.cfg[q]; else S.req.cfg[q]=o; openModel(S.cur.m.id,true); }
+  else if(a==='rsave') saveReq();
+  else if(a==='rshare') shareReq();
   else if(a==='qshare') shareQuote();
   else if(a==='qcopy') copyQuote();
   else if(a==='qsave') saveQuote();
@@ -1025,6 +1082,7 @@ document.addEventListener('input',e=>{
   else if(id==='inPrice'){ S.price=e.target.value; totals(); }
   else if(id==='inDown'){ S.down=e.target.value; totals(); }
   else if(id==='inTax'){ S.tax=e.target.value; totals(); }
+  else if(id==='rqName'||id==='rqPhone'||id==='rqEmail'||id==='rqNotes'){ S.req[id.slice(2).toLowerCase()]=e.target.value; }
   else if(id==='cq'){ S.sheet.q=e.target.value.toLowerCase(); const pos=e.target.selectionStart; drawCompat(); const el=$('#cq'); el.focus(); el.setSelectionRange(pos,pos); }
 });
 document.addEventListener('change',e=>{
