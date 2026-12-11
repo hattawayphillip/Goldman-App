@@ -953,7 +953,8 @@
      "price": 20800,
      "hp": 25,
      "incCat": "cut",
-     "incGrp": "cut_a"
+     "incGrp": "cut_a",
+     "closeout": true
     },
     {
      "id": "1025r-tlb",
@@ -961,7 +962,8 @@
      "price": 27700,
      "hp": 25,
      "incCat": "cut",
-     "incGrp": "cut_a"
+     "incGrp": "cut_a",
+     "closeout": true
     },
     {
      "id": "2025r",
@@ -969,7 +971,8 @@
      "price": 23500,
      "hp": 25,
      "incCat": "cut",
-     "incGrp": "cut_a"
+     "incGrp": "cut_a",
+     "closeout": true
     },
     {
      "id": "2032r",
@@ -1593,28 +1596,32 @@
      "label": "Z720E 48\"",
      "price": 8279,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z720e-54",
      "label": "Z720E 54\"",
      "price": 8609,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z720e-60",
      "label": "Z720E 60\"",
      "price": 8939,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z735e-60",
      "label": "Z735E 60\"",
      "price": 9119,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z730m-54",
@@ -1635,21 +1642,24 @@
      "label": "Z735M 48\"",
      "price": 9559,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z735m-54",
      "label": "Z735M 54\"",
      "price": 9889,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z735m-60",
      "label": "Z735M 60\"",
      "price": 10219,
      "incCat": "comm",
-     "incGrp": "cm_c"
+     "incGrp": "cm_c",
+     "closeout": true
     },
     {
      "id": "z740r-48",
@@ -2351,8 +2361,55 @@
      "price": 0,
      "incCat": "riding",
      "incGrp": "rl_b"
+    },
+    {
+     "id": "s115-42",
+     "label": "S115 42\"",
+     "price": 0,
+     "incCat": "riding",
+     "incGrp": "rl_a"
+    },
+    {
+     "id": "x584",
+     "label": "X584",
+     "hp": 24,
+     "price": 0,
+     "incCat": "riding",
+     "incGrp": "rl_b",
+     "request": true,
+     "specs": "24 hp iTorque power system\n48-in. or 54-in. Accel Deep mower deck (choose at order)\nPower four-wheel steer\nMany attachments available; fit varies by deck size",
+     "url": "https://www.deere.com/en-us/products-and-solutions/mowers/residential-lawn-mowers/x584-lawn-tractor-with-48-or-54-in-deck-ntm2n0u"
     }
-   ]
+   ],
+   "cfg": [
+    {
+     "l": "Deck size",
+     "o": [
+      "48\"",
+      "54\"",
+      "Not sure yet"
+     ]
+    },
+    {
+     "l": "Attachments",
+     "o": [
+      "Cart / dump cart",
+      "Sweeper",
+      "Front blade",
+      "MulchControl kit",
+      "Other / ask"
+     ]
+    },
+    {
+     "l": "Buying timeframe",
+     "o": [
+      "Ready now",
+      "1–3 months",
+      "Just looking"
+     ]
+    }
+   ],
+   "reqNote": "Deck size and the attachments that fit vary on this model. Get the customer’s details below, then build the official quote in John Deere Sales Center."
   },
   "sxs": {
    "label": "Side by Sides",
@@ -3281,7 +3338,7 @@
    "image": null
   }
  ],
- "published": 1797010088501,
+ "published": 1797010442551,
  "pushPins": false,
  "compat": {
   "3039r": []
