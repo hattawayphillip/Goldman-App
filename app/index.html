@@ -166,6 +166,7 @@ main{padding-bottom:calc(86px + var(--safe-b))}
 .att .ap{font-weight:800;font-size:14.5px;margin-top:6px}
 .att .bn{display:inline-block;margin-left:5px;font-size:10px;font-weight:800;color:var(--green-d);background:var(--green-t);border-radius:5px;padding:2px 5px;vertical-align:1px}
 .att .tick{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid #cfd6cd;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;text-align:left;width:100%}.arow .an{font-weight:700;font-size:13.5px;min-width:78px}.arow .ad{flex:1;margin:0;font-size:12.5px}.arow .pt{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--ink3);background:#eef1ec;border-radius:6px;padding:3px 7px;white-space:nowrap}.amore{margin-top:10px;width:100%;height:40px;border-radius:11px;background:#eef1ec;color:var(--green-d);font-weight:700;font-size:13.5px}.ldr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin:0 0 12px;font:inherit;color:var(--ink)}.ldr small{color:var(--ink3);font-size:12px}.ldr .tick{position:static;flex:none}.ldr.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(54,124,43,.15)}.ldr.on .tick{background:var(--green);border-color:var(--green)}.anote{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.4}
 .att.on .tick{background:var(--green);border-color:var(--green)}
 .brand{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 6px;background:rgba(255,255,255,.95);color:var(--ink2);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .btn{height:50px;border-radius:14px;font-weight:700;font-size:16px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -467,7 +468,7 @@ function openModel(id,keep){
   const f=findModel(id); if(!f) return;
   const same=S.cur&&S.cur.m.id===id;
   S.cur=f;
-  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; S.req={cfg:{},name:'',phone:'',email:'',notes:''}; S.opt=0; }
+  if(!same||!keep){ S.att=new Set(); S.bon=new Set(); S.trade=false; S.price=null; S.down=0; S.tax=0; S.attF='All'; S.req={cfg:{},name:'',phone:'',email:'',notes:''}; S.opt=0; S.attOpen=new Set(); S.loader=true; }
   const sc=$('#dScroll'); const top=keep?sc.scrollTop:0;
   $('#dTitle').textContent=f.m.label;
   const eb=$('#dEdit'); eb.classList.toggle('hidden',!S.admin);
@@ -511,7 +512,7 @@ function drawerHtml(){
   /* incentives */
   if(grp){
     let ih='',any=false;
-    if(grp.impl){ any=true; ih+=`<div class="row"><div class="grow"><div class="lbl">Implement bonus</div><div class="note">Adds automatically for qualifying JD / Frontier implements you pick below. CCE and third-party don’t count.</div></div><div class="amt" id="implAmt">—</div></div>`; }
+    if(grp.impl){ any=true; ih+=`<div class="row"><div class="grow"><div class="lbl">Implement bonus</div><div class="note">Adds automatically from the implements you pick (JD and Frontier count; a loader counts as one). CCE and third-party don’t count.</div></div><div class="amt" id="implAmt">—</div></div>`; }
     if(grp.rs>0){ any=true; ih+=`<div class="row" data-act="trade" style="cursor:pointer"><div class="grow"><div class="lbl">Risk share bonus</div><div class="note">${esc(grp.rsNote)}</div></div><div class="amt">+${fmt(grp.rs)}</div><div class="tog${S.trade?' on':''}" id="tradeTog"></div></div>`; }
     grp.settle.forEach((s,i)=>{ any=true; const on=S.bon.has('settle_'+i); ih+=`<div class="row" data-act="bon" data-key="settle_${i}" style="cursor:pointer"><div class="grow"><div class="lbl">${esc(s.lbl)}</div>${s.w?`<div class="warnx">${esc(s.w)}</div>`:''}</div><div class="amt">+${fmt(s.a)}</div><div class="tog${on?' on':''}"></div></div>`; });
     grp.cash.forEach((c,i)=>{ any=true; const on=S.bon.has('cash_'+i); ih+=`<div class="row" data-act="bon" data-key="cash_${i}" style="cursor:pointer"><div class="grow"><div class="lbl">${esc(c.lbl||c.m||'Cash bonus')}</div>${grp.cashNote?`<div class="note">${esc(grp.cashNote)}</div>`:''}</div><div class="amt">+${fmt(c.a)}</div><div class="tog${on?' on':''}"></div></div>`; });
@@ -540,6 +541,7 @@ function drawerHtml(){
 
   return h;
 }
+const loaderOf=m=>(D.loaders&&D.loaders[m.id])||'';
 function compatFor(id){ return (D.compat&&D.compat[id])||[]; }
 function attachHtml(m){
   const ids=compatFor(m.id); const list=D.attachments.filter(a=>ids.includes(a.id));
@@ -549,14 +551,27 @@ function attachHtml(m){
     if(S.admin) h+=`<div style="margin-top:12px"><button class="btn pri blk100" data-act="compat">Choose attachments that fit</button></div>`;
     return h+'</div>';
   }
+  const ld=loaderOf(m);
+  if(ld) h+=`<button class="ldr${S.loader!==false?' on':''}" data-act="ldr"><span class="tick">${S.loader!==false?'✓':''}</span><span><b>Loader included — ${esc(ld)}</b><br><small>Counts as 1 implement toward the implement bonus</small></span></button>`;
   const types=['All'].concat([...new Set(list.map(a=>a.cat))]);
   h+=`<div class="afilters">${types.map(t=>`<button class="chip${S.attF===t?' on':''}" data-act="attf" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
   const shown=S.attF==='All'?list:list.filter(a=>a.cat===S.attF);
   const groups={}; shown.forEach(a=>(groups[a.cat]=groups[a.cat]||[]).push(a));
-  Object.keys(groups).forEach(t=>{
-    h+=`<div class="ahead">${esc(t)}</div><div class="agrid">${groups[t].map(a=>{ const on=S.att.has(a.id), p=attPhoto(a);
-      return `<button class="att${on?' on':''}" data-act="att" data-id="${esc(a.id)}"><div class="ph">${p?`<img src="${esc(p)}" alt="" loading="lazy">`:`${ICONS.impl}<div class="mono">${esc(a.model)}</div>`}<span class="brand">${esc(a.brand==='John Deere'?'JD':a.brand)}</span><span class="tick">${on?'✓':''}</span>${S.admin?`<span class="cam" data-act="attphoto" data-id="${esc(a.id)}" style="top:auto;bottom:8px;right:8px;width:30px;height:30px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`:''}</div><div class="ab"><div class="an">${esc(a.model)}</div><div class="ad">${esc(a.desc)}</div><div class="ap">${fmt(a.price)}${a.bonus?'<span class="bn">+bonus</span>':''}</div></div></button>`; }).join('')}</div>`;
+  const cats=Object.keys(groups).sort((x,y)=>(groups[y].some(a=>a.price>0)-groups[x].some(a=>a.price>0))||x.localeCompare(y));
+  const card=a=>{ const on=S.att.has(a.id), p=attPhoto(a);
+      return `<button class="att${on?' on':''}" data-act="att" data-id="${esc(a.id)}"><div class="ph">${p?`<img src="${esc(p)}" alt="" loading="lazy">`:`${ICONS.impl}<div class="mono">${esc(a.model)}</div>`}<span class="brand">${esc(a.brand==='John Deere'?'JD':a.brand)}</span><span class="tick">${on?'✓':''}</span>${S.admin?`<span class="cam" data-act="attphoto" data-id="${esc(a.id)}" style="top:auto;bottom:8px;right:8px;width:30px;height:30px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`:''}</div><div class="ab"><div class="an">${esc(a.model)}</div><div class="ad">${esc(a.desc)}</div><div class="ap">${fmt(a.price)}${a.bonus?'<span class="bn">+bonus</span>':''}</div></div></button>`; };
+  const row=a=>`<div class="arow"><div class="an">${esc(a.model)}</div><div class="ad">${esc(a.desc)}</div><span class="pt">Price TBD</span></div>`;
+  cats.forEach(t=>{
+    const priced=groups[t].filter(a=>a.price>0), tbd=groups[t].filter(a=>!(a.price>0));
+    const open=S.attF===t||S.attOpen.has(t)||!priced.length&&false;
+    h+=`<div class="ahead">${esc(t)}</div>`;
+    if(priced.length) h+=`<div class="agrid">${priced.map(card).join('')}</div>`;
+    if(tbd.length){
+      if(open||S.attF===t) h+=tbd.map(row).join('');
+      if(S.attF!==t) h+=`<button class="amore" data-act="amore" data-t="${esc(t)}">${open?'Hide':'Show'} ${tbd.length} more ${priced.length?'(price coming)':'that fit (price coming)'}</button>`;
+    }
   });
+  h+=`<div class="anote">Fit is from Frontier’s compatibility charts. Attachments marked Price TBD can’t be added to a quote until a price is set.</div>`;
   if(S.admin) h+=`<div style="margin-top:16px"><button class="btn sec blk100" data-act="compat">Edit attachments for this model</button></div>`;
   return h+'</div>';
 }
@@ -623,7 +638,8 @@ function calc(){
   const atts=D.attachments.filter(a=>S.att.has(a.id));
   const implTotal=atts.reduce((s,a)=>s+a.price,0);
   const cat=m.incCat?getCat(m.incCat):null, grp=(m.incCat&&m.incGrp)?getGrp(m.incCat,m.incGrp):null;
-  const implBonus=(grp&&grp.impl)?implBonusByCount(atts.filter(a=>a.bonus).length):0;
+  const ld=loaderOf(m); const nImpl=atts.filter(a=>a.bonus).length+((ld&&S.loader!==false)?1:0);
+  const implBonus=(grp&&grp.impl)?implBonusByCount(nImpl):0;
   const rs=(grp&&grp.rs>0&&S.trade)?grp.rs:0;
   const inc=(grp?incTotal(grp):0)+implBonus+rs;
   const subtotal=price+implTotal, tax=subtotal*((parseFloat(S.tax)||0)/100), down=parseFloat(S.down)||0;
@@ -661,6 +677,7 @@ function quoteText(c,cust){
   const L=['GOLDMAN EQUIPMENT — QUOTE',''];
   if(cust&&cust.name) L.push('Customer: '+cust.name);
   L.push(c.m.label+'  '+fmt(c.price));
+  const ldq=loaderOf(c.m); if(ldq&&S.loader!==false) L.push('  + '+ldq+' loader (included)');
   c.atts.forEach(a=>L.push('  + '+(a.brand==='John Deere'?'JD':a.brand)+' '+a.model+' ('+a.desc+')  '+fmt(a.price)));
   if(c.tax>0) L.push('Sales tax  '+fmt(c.tax));
   if(c.inc>0) L.push('Incentives applied  -'+fmt(c.inc));
@@ -672,7 +689,7 @@ function quoteText(c,cust){
 }
 function openQuote(){
   const c=calc();
-  const rows=[[c.m.label,fmt(c.price)]].concat(c.atts.map(a=>[(a.brand==='John Deere'?'JD ':a.brand+' ')+a.model+' — '+a.desc,fmt(a.price)]));
+  const ldr=loaderOf(c.m); const rows=[[c.m.label,fmt(c.price)]].concat((ldr&&S.loader!==false)?[[ldr+' loader','Included']]:[]).concat(c.atts.map(a=>[(a.brand==='John Deere'?'JD ':a.brand+' ')+a.model+' — '+a.desc,fmt(a.price)]));
   if(c.tax>0) rows.push(['Sales tax',fmt(c.tax)]); if(c.inc>0) rows.push(['Incentives applied','−'+fmt(c.inc)]); if(c.down>0) rows.push(['Down payment','−'+fmt(c.down)]);
   $('#sheetHost').innerHTML=`<div class="sheet" data-act="sheetx"><div class="sheet-in"><h3>Quote</h3>
     <div class="blk" style="margin:0 0 12px">${rows.map(r=>`<div class="qrow"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}<div class="qrow big"><span>Amount financed</span><span>${fmt(c.financed)}</span></div>${(selOpt(c)?[selOpt(c)]:[]).map(o=>`<div class="qrow"><span>${esc(o.r)}</span><span>${fmtD(o.p)}/mo</span></div>`).join('')}</div>
@@ -1053,6 +1070,8 @@ document.addEventListener('click',e=>{
   else if(a==='sheetx'){ if(e.target===t||t.classList.contains('btn')) $('#sheetHost').innerHTML=''; }
   else if(a==='bon'){ const key=t.dataset.key, m=key.match(/^ct_(\d+)_(\d)$/); if(m) S.bon.delete('ct_'+m[1]+'_'+(m[2]==='0'?'1':'0')); S.bon.has(key)?S.bon.delete(key):S.bon.add(key); openModel(S.cur.m.id,true); }
   else if(a==='trade'){ S.trade=!S.trade; openModel(S.cur.m.id,true); }
+  else if(a==='ldr'){ S.loader=S.loader===false; openModel(S.cur.m.id,true); }
+  else if(a==='amore'){ const tt=t.dataset.t; S.attOpen.has(tt)?S.attOpen.delete(tt):S.attOpen.add(tt); const sc=$('#dScroll').scrollTop; openModel(S.cur.m.id,true); $('#dScroll').scrollTop=sc; }
   else if(a==='att'){ if(e.target.closest('[data-act="attphoto"]')) return; const id=t.dataset.id; S.att.has(id)?S.att.delete(id):S.att.add(id); openModel(S.cur.m.id,true); }
   else if(a==='attf'){ S.attF=t.dataset.t; openModel(S.cur.m.id,true); }
   else if(a==='popt'){ S.opt=+t.dataset.i; totals(); }
