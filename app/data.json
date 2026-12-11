@@ -172,7 +172,7 @@
        "l": "House offer",
        "rate": 0,
        "months": 72,
-       "t": "DEALER-FUNDED · AUTO-APPROVED"
+       "t": "DEALER-FUNDED · FINANCE BONUS APPLIES"
       },
       {
        "l": "Program offer",
@@ -212,7 +212,7 @@
      "l": "House offer",
      "rate": 0,
      "months": 72,
-     "t": "DEALER-FUNDED · AUTO-APPROVED"
+     "t": "DEALER-FUNDED · FINANCE BONUS APPLIES"
     },
     {
      "l": "Program offer",
@@ -308,7 +308,7 @@
        "l": "House offer",
        "rate": 0,
        "months": 72,
-       "t": "DEALER-FUNDED · AUTO-APPROVED"
+       "t": "DEALER-FUNDED · FINANCE BONUS APPLIES"
       },
       {
        "l": "Program offer",
@@ -336,7 +336,7 @@
      "l": "House offer",
      "rate": 0,
      "months": 72,
-     "t": "DEALER-FUNDED · AUTO-APPROVED"
+     "t": "DEALER-FUNDED · FINANCE BONUS APPLIES"
     },
     {
      "l": "Program offer",
@@ -2584,7 +2584,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5075m-tractor-mjuxr1bz",
-     "specs": "75 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser 16F/16R standard; Hi-Lo 32F/16R, PowrQuad PLUS 16F/16R or Powr8 32F/16R optional\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "75 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser 16F/16R standard; Hi-Lo 32F/16R, PowrQuad PLUS 16F/16R or Powr8 32F/16R optional\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5085m",
@@ -2594,7 +2594,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5085m-tractor-mtkyr1bz",
-     "specs": "85 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "85 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5095m",
@@ -2604,7 +2604,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5095m-tractor-mtlbr1bz",
-     "specs": "95 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "95 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5105m",
@@ -2614,7 +2614,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5105m-tractor-mtlcr1bz",
-     "specs": "105 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "105 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5120m",
@@ -2624,7 +2624,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5120m-tractor-mtler1bz",
-     "specs": "120 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "120 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrReverser, PowrQuad PLUS or Powr8\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     },
     {
      "id": "5130m",
@@ -2634,7 +2634,7 @@
      "incCat": "5m",
      "incGrp": "5m_a",
      "url": "https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/5130m-tractor-mtlfr1bz",
-     "specs": "130 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrQuad PLUS or Powr8\nHydrostatic (MY27): confirm options in Sales Center\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
+     "specs": "130 hp PowerTech diesel engine (Final Tier 4)\nTransmissions: PowrQuad PLUS or Powr8\nClimate-controlled cab or open station\nCategory 2 three-point hitch\nMFWD (4WD)"
     }
    ],
    "request": true,
@@ -2642,7 +2642,6 @@
     {
      "l": "Transmission",
      "o": [
-      "Hydrostatic",
       "PowrReverser",
       "PowrQuad PLUS",
       "Powr8",
@@ -2680,7 +2679,7 @@
   "houseRules": [
    {
     "title": "0% / 72 Months — Compact Utility",
-    "body": "Offer 0% for 72 months first on every E series and 1–4 series compact utility tractor, and on the 5E 3-cylinder (5050E through 5075E). The dealership funds the participation needed to buy this rate down. Above the 5075E (5090E and up, 5M) it’s case by case — go by the published program."
+    "body": "Offer 0% for 72 months first on every E series and 1–4 series compact utility tractor, and on the 5E 3-cylinder (5050E through 5075E). The dealership covers the participation needed for this rate, so it is automatic on the programs that carry it. Finance bonuses still apply with it. Cash bonuses can’t be combined with finance — pick one. Above the 5075E (5090E and up, 5M) it’s case by case — go by the published program."
    },
    {
     "title": "PowerGard — Mandatory on Every Deal",
@@ -3362,7 +3361,7 @@
    "image": null
   }
  ],
- "published": 1797010713199,
+ "published": 1797011165355,
  "pushPins": false,
  "compat": {
   "3039r": []
